@@ -152,13 +152,12 @@ The useful language data for nginx is ported from [vscode-nginx-conf-hint](https
 
 ## About this fork
 
-I noticed that when writing a nginx.conf file, the server block does not get auto completion without the parent http block and thus this fork was born.
+This fork was modified on 2026-12-31 to support completion and hover in
+root-level HTTP `server {}` blocks without an enclosing `http {}` block.
 
 This repository is a fork of
 [pappasam/nginx-language-server](https://github.com/pappasam/nginx-language-server),
-originally written by Samuel Roeca. This fork adds completion and hover support
-for HTTP `server {}` blocks at the document root, without an enclosing `http {}`
-block.
+originally written by Samuel Roeca.
 
 For changes and issues specific to this fork, see
 [AH134/nginx-language-server](https://github.com/AH134/nginx-language-server).
