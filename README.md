@@ -152,7 +152,7 @@ The useful language data for nginx is ported from [vscode-nginx-conf-hint](https
 
 ## About this fork
 
-I noticed that when writing a nginx.conf file, the server block does not get auto completition without the parent http block and thus this fork was born.
+I noticed that when writing a nginx.conf file, the server block does not get auto completion without the parent http block and thus this fork was born.
 
 This repository is a fork of
 [pappasam/nginx-language-server](https://github.com/pappasam/nginx-language-server),
