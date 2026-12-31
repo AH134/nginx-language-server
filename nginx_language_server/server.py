@@ -26,8 +26,17 @@ from pygls.server import LanguageServer
 
 from nginx_language_server import __version__, pygls_utils
 from nginx_language_server.parser import DIRECTIVES, VARIABLES, nginxconf
+from nginx_language_server.parser.data import DirectiveDefinitionLookup
 
 # pylint: disable=line-too-long
+
+
+def _directives_for_context(context: str) -> DirectiveDefinitionLookup:
+    """Return directives available in a context, including root servers."""
+    directives = DIRECTIVES.get(context, {})
+    if context == "main":
+        return {**directives, "server": DIRECTIVES["http"]["server"]}
+    return directives
 
 
 SERVER = LanguageServer(
@@ -49,14 +58,14 @@ def completion(
     """Returns completion items."""
     document = server.workspace.get_document(params.text_document.uri)
     parsed = nginxconf.convert(document.source)
-    line = nginxconf.find(parsed, params.position.line)
+    line = nginxconf.find(parsed, params.position.line, document.source)
     if not line:
         return None
     contexts = line.contexts if line.contexts else ["main"]
     last_context = contexts[-1]
     if last_context not in DIRECTIVES:
         return None
-    directives = DIRECTIVES[last_context]
+    directives = _directives_for_context(last_context)
     completion_items = [
         CompletionItem(
             label=directive.name,
@@ -91,7 +100,7 @@ def hover(
     document = server.workspace.get_document(params.text_document.uri)
     parsed = nginxconf.convert(document.source)
     word = document.word_at_position(params.position)
-    line = nginxconf.find(parsed, params.position.line)
+    line = nginxconf.find(parsed, params.position.line, document.source)
 
     # append "_name" to beginning of word
     word_name = word.rsplit("_", maxsplit=1)[0] + "_name"
@@ -100,9 +109,7 @@ def hover(
         return None
     contexts = line.contexts if line.contexts else ["main"]
     last_context = contexts[-1]
-    possible_directives = (
-        DIRECTIVES[last_context] if last_context in DIRECTIVES else {}
-    )
+    possible_directives = _directives_for_context(last_context)
     if (
         len(contexts) >= 2
         and contexts[-1] == "if"

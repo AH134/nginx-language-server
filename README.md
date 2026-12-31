@@ -17,6 +17,12 @@ nginx-language-server currently partially supports the following Language Server
 - [textDocument/completion](https://microsoft.github.io/language-server-protocol/specifications/specification-current/#textDocument_completion)
 - [textDocument/hover](https://microsoft.github.io/language-server-protocol/specifications/specification-current/#textDocument_hover)
 
+HTTP `server {}` blocks at the document root receive the same directive completion
+and hover support as `server {}` blocks nested inside `http {}`. This supports
+server configuration snippets that are commonly edited without their enclosing
+`http` block, including directives inside nested `location {}` blocks and while
+typing an incomplete directive.
+
 ## Installation
 
 From your command line (bash / zsh), run:
@@ -27,7 +33,25 @@ pip install -U nginx-language-server
 
 `-U` ensures that you're pulling the latest version from pypi.
 
-Alternatively, consider using [pipx](https://github.com/pipxproject/pipx) to keep nginx-language-server isolated from your other Python dependencies.
+Alternatively, consider using [pipx](https://github.com/pypa/pipx) to keep nginx-language-server isolated from your other Python dependencies.
+
+### Install a local checkout or fork
+
+To run a local clone instead of the published PyPI package, create a virtual
+environment and install the checkout in editable mode:
+
+```bash
+cd nginx-language-server
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -e .
+.venv/bin/nginx-language-server --version
+```
+
+Editable mode makes the command use the source in this checkout. On Windows
+PowerShell, create the environment with `py -3.12 -m venv .venv`, then use
+`.venv\Scripts\python.exe` and
+`.venv\Scripts\nginx-language-server.exe` in place of the paths under
+`.venv/bin`.
 
 ## Editor Setup
 
@@ -65,7 +89,36 @@ Alternatively, you can use [coc-nginx](https://github.com/yaegassy/coc-nginx).
 let g:coc_global_extensions = ['@yaegassy/coc-nginx']
 ```
 
+### Zed
+
+Install the [Nginx extension for Zed](https://github.com/d1y/nginx-zed), then
+point its `nginx` language server at the executable installed above. Add this
+to Zed's `settings.json`, replacing the path with the absolute path to your
+checkout:
+
+```json
+{
+  "lsp": {
+    "nginx": {
+      "binary": {
+        "path": "/absolute/path/to/nginx-language-server/.venv/bin/nginx-language-server"
+      }
+    }
+  }
+}
+```
+
+Restart the Nginx language server in Zed after changing the setting.
+
 Note: this list is non-exhaustive. If you know of a great choice not included in this list, please submit a PR!
+
+## Running tests
+
+From the repository root, run the focused test suite with:
+
+```bash
+.venv/bin/python -m unittest discover -s tests -v
+```
 
 ## Command line
 
