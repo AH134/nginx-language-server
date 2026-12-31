@@ -150,6 +150,15 @@ Examples:
 
 The useful language data for nginx is ported from [vscode-nginx-conf-hint](https://github.com/hangxingliu/vscode-nginx-conf-hint). I would have used this library directly, but alas! It's written only for VSCode and I use Neovim.
 
-## Written by
+## About this fork
 
-Samuel Roeca _samuel.roeca@gmail.com_
+I noticed that when writing a nginx.conf file, the server block does not get auto completition without the parent http block and thus this fork was born.
+
+This repository is a fork of
+[pappasam/nginx-language-server](https://github.com/pappasam/nginx-language-server),
+originally written by Samuel Roeca. This fork adds completion and hover support
+for HTTP `server {}` blocks at the document root, without an enclosing `http {}`
+block.
+
+For changes and issues specific to this fork, see
+[AH134/nginx-language-server](https://github.com/AH134/nginx-language-server).
